@@ -177,8 +177,8 @@ _Em breve._
 
 ## 👥 Autores
 
-- **Felipe** – [@SEU-USUARIO](https://github.com/SEU-USUARIO)
-- **Nome da dupla** – [@usuario-da-dupla](https://github.com/usuario-da-dupla)
+- **Felipe Martins** – [@SEU-USUARIO](https://github.com/SEU-USUARIO)
+- **Clésio Adriano** – [@usuario-da-dupla](https://github.com/usuario-da-dupla)
 
 ---
 
