@@ -177,8 +177,15 @@ _Em breve._
 
 ## 👥 Autores
 
-- **Felipe Martins** – [@SEU-USUARIO](https://github.com/SEU-USUARIO)
-- **Clésio Adriano** – [@usuario-da-dupla](https://github.com/usuario-da-dupla)
+<div align="center">
+
+| [![Clésio Adriano de Carvalho Filho](https://github.com/clesioadriano14.png?size=120)](https://github.com/clesioadriano14) | [![Felipe Martins dos Santos](https://github.com/Felipe-m-s.png?size=120)](https://github.com/Felipe-m-s) |
+|:---:|:---:|
+| **Clésio Adriano de Carvalho Filho** | **Felipe Martins dos Santos** |
+| [![GitHub](https://img.shields.io/badge/GitHub-clesioadriano14-181717?style=for-the-badge&logo=github)](https://github.com/clesioadriano14) | [![GitHub](https://img.shields.io/badge/GitHub-Felipe--m--s-181717?style=for-the-badge&logo=github)](https://github.com/Felipe-m-s) |
+| [![LinkedIn](https://img.shields.io/badge/LinkedIn-Cl%C3%A9sio%20Adriano-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/clesio-adriano/) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Felipe%20Santos-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/felipe-santos-053953206) |
+
+</div>
 
 ---
 
