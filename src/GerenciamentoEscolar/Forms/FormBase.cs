@@ -1,48 +1,56 @@
-using System;
-using System.Drawing;
-using System.Windows.Forms;
+namespace GerenciamentoEscolar;
 
-namespace GerenciamentoEscolar.Forms
+// Base de todas as telas: menu horizontal igual em todas e navegação entre telas.
+public partial class FormBase : Form
 {
-    public partial class BaseForm : Form
+    static readonly Dictionary<Type, FormBase> telas = new();
+
+    public FormBase()
     {
-        public BaseForm()
+        InitializeComponent();
+
+        // destaca no menu a tela atual
+        ToolStripMenuItem? atual = this switch
         {
-            InitializeComponent();
-        }
+            FormInicio => itemInicio,
+            FormAlunos => itemAlunos,
+            FormProfessores => itemProfessores,
+            FormDisciplinas => itemDisciplinas,
+            FormMatriculas => itemMatriculas,
+            FormRelatorios => itemRelatorios,
+            _ => null
+        };
+        if (atual != null) atual.Font = new Font(Font, FontStyle.Bold);
 
-        protected void DestacarMenuAtivo(Button botaoAtivo)
-        {
-            botaoAtivo.BackColor = Color.FromArgb(214, 234, 248);
-            botaoAtivo.ForeColor = Color.FromArgb(27, 79, 114);
-            botaoAtivo.Font = new Font(botaoAtivo.Font, FontStyle.Bold);
-        }
+        telas[GetType()] = this;
+        FormClosed += (s, e) => Application.Exit();
+    }
 
-        private void MenuButton_Click(object sender, EventArgs e)
-        {
-            if (!(sender is Button btn)) return;
+    protected override void OnLoad(EventArgs e)
+    {
+        menuPrincipal.SendToBack(); // garante que o menu fique no topo, acima dos controles da tela
+        base.OnLoad(e);
+    }
 
-            Form destino = null;
+    void itemInicio_Click(object? sender, EventArgs e) => Ir(typeof(FormInicio));
 
-            if (btn == btnMenuInicio && !(this is FrmInicio))
-                destino = new FrmInicio();
-            else if (btn == btnMenuAlunos && !(this is FormAlunos))
-                destino = new FormAlunos();
-            else if (btn == btnMenuProfessores && !(this is FormProfessores))
-                destino = new FormProfessores();
-            else if (btn == btnMenuDisciplinas && !(this is FormDisciplinas))
-                destino = new FormDisciplinas();
-            else if (btn == btnMenuMatriculas && !(this is FormMatriculas))
-                destino = new FormMatriculas();
-            else if (btn == btnMenuRelatorios && !(this is FormRelatorios))
-                destino = new FormRelatorios();
+    void itemAlunos_Click(object? sender, EventArgs e) => Ir(typeof(FormAlunos));
 
-            if (destino != null)
-            {
-                destino.Show();
-                this.Hide();
-                destino.FormClosed += (s, args) => this.Close();
-            }
-        }
+    void itemProfessores_Click(object? sender, EventArgs e) => Ir(typeof(FormProfessores));
+
+    void itemDisciplinas_Click(object? sender, EventArgs e) => Ir(typeof(FormDisciplinas));
+
+    void itemMatriculas_Click(object? sender, EventArgs e) => Ir(typeof(FormMatriculas));
+
+    void itemRelatorios_Click(object? sender, EventArgs e) => Ir(typeof(FormRelatorios));
+
+    protected void Ir(Type tela)
+    {
+        if (tela == GetType()) return;
+        if (!telas.TryGetValue(tela, out var destino))
+            destino = (FormBase)Activator.CreateInstance(tela)!;
+        destino.Location = Location;
+        destino.Show();
+        Hide();
     }
 }
