@@ -1,308 +1,264 @@
-namespace GerenciamentoEscolar.Forms
+#nullable disable
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace GerenciamentoEscolar;
+
+partial class FormInicio
 {
-    partial class FrmInicio
+    private System.ComponentModel.IContainer components = null;
+
+    protected override void Dispose(bool disposing)
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        #region Windows Form Designer generated code
-
-        private void InitializeComponent()
-        {
-            this.tlpPrincipal = new System.Windows.Forms.TableLayoutPanel();
-            this.gbVisaoGeral = new System.Windows.Forms.GroupBox();
-            this.tlpCards = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlCardAlunos = new System.Windows.Forms.Panel();
-            this.lblTituloAlunos = new System.Windows.Forms.Label();
-            this.lblTotalAlunos = new System.Windows.Forms.Label();
-            this.pnlCardProfessores = new System.Windows.Forms.Panel();
-            this.lblTituloProfessores = new System.Windows.Forms.Label();
-            this.lblTotalProfessores = new System.Windows.Forms.Label();
-            this.pnlCardDisciplinas = new System.Windows.Forms.Panel();
-            this.lblTituloDisciplinas = new System.Windows.Forms.Label();
-            this.lblTotalDisciplinas = new System.Windows.Forms.Label();
-            this.gbAcessoRapido = new System.Windows.Forms.GroupBox();
-            this.flpAcessoRapido = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnRapidoAluno = new System.Windows.Forms.Button();
-            this.btnRapidoProfessor = new System.Windows.Forms.Button();
-            this.btnRapidoDisciplina = new System.Windows.Forms.Button();
-            this.btnRapidoMatriculas = new System.Windows.Forms.Button();
-            this.btnRapidoRelatorios = new System.Windows.Forms.Button();
-            this.tlpPrincipal.SuspendLayout();
-            this.gbVisaoGeral.SuspendLayout();
-            this.tlpCards.SuspendLayout();
-            this.pnlCardAlunos.SuspendLayout();
-            this.pnlCardProfessores.SuspendLayout();
-            this.pnlCardDisciplinas.SuspendLayout();
-            this.gbAcessoRapido.SuspendLayout();
-            this.flpAcessoRapido.SuspendLayout();
-            this.SuspendLayout();
-            // 
-            // tlpPrincipal
-            // 
-            this.tlpPrincipal.ColumnCount = 1;
-            this.tlpPrincipal.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpPrincipal.Controls.Add(this.gbVisaoGeral, 0, 0);
-            this.tlpPrincipal.Controls.Add(this.gbAcessoRapido, 0, 1);
-            this.tlpPrincipal.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpPrincipal.Location = new System.Drawing.Point(0, 92);
-            this.tlpPrincipal.Name = "tlpPrincipal";
-            this.tlpPrincipal.Padding = new System.Windows.Forms.Padding(12);
-            this.tlpPrincipal.RowCount = 2;
-            this.tlpPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 150F));
-            this.tlpPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpPrincipal.Size = new System.Drawing.Size(900, 486);
-            this.tlpPrincipal.TabIndex = 2;
-            // 
-            // gbVisaoGeral
-            // 
-            this.gbVisaoGeral.Controls.Add(this.tlpCards);
-            this.gbVisaoGeral.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gbVisaoGeral.Name = "gbVisaoGeral";
-            this.gbVisaoGeral.TabIndex = 0;
-            this.gbVisaoGeral.TabStop = false;
-            this.gbVisaoGeral.Text = "Visão geral";
-            // 
-            // tlpCards
-            // 
-            this.tlpCards.ColumnCount = 3;
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tlpCards.Controls.Add(this.pnlCardAlunos, 0, 0);
-            this.tlpCards.Controls.Add(this.pnlCardProfessores, 1, 0);
-            this.tlpCards.Controls.Add(this.pnlCardDisciplinas, 2, 0);
-            this.tlpCards.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpCards.Name = "tlpCards";
-            this.tlpCards.Padding = new System.Windows.Forms.Padding(8);
-            this.tlpCards.RowCount = 1;
-            this.tlpCards.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpCards.TabIndex = 0;
-            // 
-            // pnlCardAlunos
-            // 
-            this.pnlCardAlunos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.pnlCardAlunos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCardAlunos.Controls.Add(this.lblTotalAlunos);
-            this.pnlCardAlunos.Controls.Add(this.lblTituloAlunos);
-            this.pnlCardAlunos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardAlunos.Margin = new System.Windows.Forms.Padding(6);
-            this.pnlCardAlunos.Name = "pnlCardAlunos";
-            this.pnlCardAlunos.Padding = new System.Windows.Forms.Padding(12);
-            this.pnlCardAlunos.TabIndex = 0;
-            // 
-            // lblTituloAlunos
-            // 
-            this.lblTituloAlunos.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloAlunos.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblTituloAlunos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(109)))), ((int)(((byte)(126)))));
-            this.lblTituloAlunos.Name = "lblTituloAlunos";
-            this.lblTituloAlunos.Size = new System.Drawing.Size(242, 20);
-            this.lblTituloAlunos.TabIndex = 0;
-            this.lblTituloAlunos.Text = "ALUNOS";
-            // 
-            // lblTotalAlunos
-            // 
-            this.lblTotalAlunos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTotalAlunos.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblTotalAlunos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(79)))), ((int)(((byte)(114)))));
-            this.lblTotalAlunos.Name = "lblTotalAlunos";
-            this.lblTotalAlunos.TabIndex = 1;
-            this.lblTotalAlunos.Text = "0";
-            this.lblTotalAlunos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // pnlCardProfessores
-            // 
-            this.pnlCardProfessores.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.pnlCardProfessores.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCardProfessores.Controls.Add(this.lblTotalProfessores);
-            this.pnlCardProfessores.Controls.Add(this.lblTituloProfessores);
-            this.pnlCardProfessores.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardProfessores.Margin = new System.Windows.Forms.Padding(6);
-            this.pnlCardProfessores.Name = "pnlCardProfessores";
-            this.pnlCardProfessores.Padding = new System.Windows.Forms.Padding(12);
-            this.pnlCardProfessores.TabIndex = 1;
-            // 
-            // lblTituloProfessores
-            // 
-            this.lblTituloProfessores.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloProfessores.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblTituloProfessores.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(109)))), ((int)(((byte)(126)))));
-            this.lblTituloProfessores.Name = "lblTituloProfessores";
-            this.lblTituloProfessores.Size = new System.Drawing.Size(242, 20);
-            this.lblTituloProfessores.TabIndex = 0;
-            this.lblTituloProfessores.Text = "PROFESSORES";
-            // 
-            // lblTotalProfessores
-            // 
-            this.lblTotalProfessores.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTotalProfessores.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblTotalProfessores.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(79)))), ((int)(((byte)(114)))));
-            this.lblTotalProfessores.Name = "lblTotalProfessores";
-            this.lblTotalProfessores.TabIndex = 1;
-            this.lblTotalProfessores.Text = "0";
-            this.lblTotalProfessores.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // pnlCardDisciplinas
-            // 
-            this.pnlCardDisciplinas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.pnlCardDisciplinas.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCardDisciplinas.Controls.Add(this.lblTotalDisciplinas);
-            this.pnlCardDisciplinas.Controls.Add(this.lblTituloDisciplinas);
-            this.pnlCardDisciplinas.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCardDisciplinas.Margin = new System.Windows.Forms.Padding(6);
-            this.pnlCardDisciplinas.Name = "pnlCardDisciplinas";
-            this.pnlCardDisciplinas.Padding = new System.Windows.Forms.Padding(12);
-            this.pnlCardDisciplinas.TabIndex = 2;
-            // 
-            // lblTituloDisciplinas
-            // 
-            this.lblTituloDisciplinas.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloDisciplinas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblTituloDisciplinas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(93)))), ((int)(((byte)(109)))), ((int)(((byte)(126)))));
-            this.lblTituloDisciplinas.Name = "lblTituloDisciplinas";
-            this.lblTituloDisciplinas.Size = new System.Drawing.Size(242, 20);
-            this.lblTituloDisciplinas.TabIndex = 0;
-            this.lblTituloDisciplinas.Text = "DISCIPLINAS";
-            // 
-            // lblTotalDisciplinas
-            // 
-            this.lblTotalDisciplinas.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTotalDisciplinas.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblTotalDisciplinas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(79)))), ((int)(((byte)(114)))));
-            this.lblTotalDisciplinas.Name = "lblTotalDisciplinas";
-            this.lblTotalDisciplinas.TabIndex = 1;
-            this.lblTotalDisciplinas.Text = "0";
-            this.lblTotalDisciplinas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // gbAcessoRapido
-            // 
-            this.gbAcessoRapido.Controls.Add(this.flpAcessoRapido);
-            this.gbAcessoRapido.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gbAcessoRapido.Name = "gbAcessoRapido";
-            this.gbAcessoRapido.TabIndex = 1;
-            this.gbAcessoRapido.TabStop = false;
-            this.gbAcessoRapido.Text = "Acesso rápido";
-            // 
-            // flpAcessoRapido
-            // 
-            this.flpAcessoRapido.Controls.Add(this.btnRapidoAluno);
-            this.flpAcessoRapido.Controls.Add(this.btnRapidoProfessor);
-            this.flpAcessoRapido.Controls.Add(this.btnRapidoDisciplina);
-            this.flpAcessoRapido.Controls.Add(this.btnRapidoMatriculas);
-            this.flpAcessoRapido.Controls.Add(this.btnRapidoRelatorios);
-            this.flpAcessoRapido.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpAcessoRapido.Name = "flpAcessoRapido";
-            this.flpAcessoRapido.Padding = new System.Windows.Forms.Padding(10);
-            this.flpAcessoRapido.TabIndex = 0;
-            // 
-            // btnRapidoAluno
-            // 
-            this.btnRapidoAluno.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.btnRapidoAluno.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapidoAluno.Margin = new System.Windows.Forms.Padding(6);
-            this.btnRapidoAluno.Name = "btnRapidoAluno";
-            this.btnRapidoAluno.Size = new System.Drawing.Size(200, 40);
-            this.btnRapidoAluno.TabIndex = 0;
-            this.btnRapidoAluno.Text = "Novo aluno";
-            this.btnRapidoAluno.UseVisualStyleBackColor = false;
-            // 
-            // btnRapidoProfessor
-            // 
-            this.btnRapidoProfessor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.btnRapidoProfessor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapidoProfessor.Margin = new System.Windows.Forms.Padding(6);
-            this.btnRapidoProfessor.Name = "btnRapidoProfessor";
-            this.btnRapidoProfessor.Size = new System.Drawing.Size(200, 40);
-            this.btnRapidoProfessor.TabIndex = 1;
-            this.btnRapidoProfessor.Text = "Novo professor";
-            this.btnRapidoProfessor.UseVisualStyleBackColor = false;
-            // 
-            // btnRapidoDisciplina
-            // 
-            this.btnRapidoDisciplina.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.btnRapidoDisciplina.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapidoDisciplina.Margin = new System.Windows.Forms.Padding(6);
-            this.btnRapidoDisciplina.Name = "btnRapidoDisciplina";
-            this.btnRapidoDisciplina.Size = new System.Drawing.Size(200, 40);
-            this.btnRapidoDisciplina.TabIndex = 2;
-            this.btnRapidoDisciplina.Text = "Nova disciplina";
-            this.btnRapidoDisciplina.UseVisualStyleBackColor = false;
-            // 
-            // btnRapidoMatriculas
-            // 
-            this.btnRapidoMatriculas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.btnRapidoMatriculas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapidoMatriculas.Margin = new System.Windows.Forms.Padding(6);
-            this.btnRapidoMatriculas.Name = "btnRapidoMatriculas";
-            this.btnRapidoMatriculas.Size = new System.Drawing.Size(200, 40);
-            this.btnRapidoMatriculas.TabIndex = 3;
-            this.btnRapidoMatriculas.Text = "Gerenciar matrículas";
-            this.btnRapidoMatriculas.UseVisualStyleBackColor = false;
-            // 
-            // btnRapidoRelatorios
-            // 
-            this.btnRapidoRelatorios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(245)))), ((int)(((byte)(251)))));
-            this.btnRapidoRelatorios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapidoRelatorios.Margin = new System.Windows.Forms.Padding(6);
-            this.btnRapidoRelatorios.Name = "btnRapidoRelatorios";
-            this.btnRapidoRelatorios.Size = new System.Drawing.Size(200, 40);
-            this.btnRapidoRelatorios.TabIndex = 4;
-            this.btnRapidoRelatorios.Text = "Emitir relatório";
-            this.btnRapidoRelatorios.UseVisualStyleBackColor = false;
-            // 
-            // FrmInicio
-            // 
-            this.Controls.Add(this.tlpPrincipal);
-            this.Name = "FrmInicio";
-            this.Controls.SetChildIndex(this.tlpPrincipal, 0);
-            this.tlpPrincipal.ResumeLayout(false);
-            this.gbVisaoGeral.ResumeLayout(false);
-            this.tlpCards.ResumeLayout(false);
-            this.pnlCardAlunos.ResumeLayout(false);
-            this.pnlCardProfessores.ResumeLayout(false);
-            this.pnlCardDisciplinas.ResumeLayout(false);
-            this.gbAcessoRapido.ResumeLayout(false);
-            this.flpAcessoRapido.ResumeLayout(false);
-            this.ResumeLayout(false);
-            this.PerformLayout();
-        }
-
-        #endregion
-
-        private System.Windows.Forms.TableLayoutPanel tlpPrincipal;
-        private System.Windows.Forms.GroupBox gbVisaoGeral;
-        private System.Windows.Forms.TableLayoutPanel tlpCards;
-        private System.Windows.Forms.Panel pnlCardAlunos;
-        private System.Windows.Forms.Label lblTituloAlunos;
-        private System.Windows.Forms.Label lblTotalAlunos;
-        private System.Windows.Forms.Panel pnlCardProfessores;
-        private System.Windows.Forms.Label lblTituloProfessores;
-        private System.Windows.Forms.Label lblTotalProfessores;
-        private System.Windows.Forms.Panel pnlCardDisciplinas;
-        private System.Windows.Forms.Label lblTituloDisciplinas;
-        private System.Windows.Forms.Label lblTotalDisciplinas;
-        private System.Windows.Forms.GroupBox gbAcessoRapido;
-        private System.Windows.Forms.FlowLayoutPanel flpAcessoRapido;
-        private System.Windows.Forms.Button btnRapidoAluno;
-        private System.Windows.Forms.Button btnRapidoProfessor;
-        private System.Windows.Forms.Button btnRapidoDisciplina;
-        private System.Windows.Forms.Button btnRapidoMatriculas;
-        private System.Windows.Forms.Button btnRapidoRelatorios;
+        if (disposing && components != null) components.Dispose();
+        base.Dispose(disposing);
     }
+
+    private void InitializeComponent()
+    {
+        this.pnlConteudo = new Panel();
+        this.grpAcesso = new GroupBox();
+        this.btnNovoAluno = new Button();
+        this.btnNovoProfessor = new Button();
+        this.btnNovaDisciplina = new Button();
+        this.btnMatriculas = new Button();
+        this.btnRelatorio = new Button();
+        this.pnlCards = new Panel();
+        this.cardDisciplinas = new Panel();
+        this.lblDisciplinasTitulo = new Label();
+        this.lblTotalDisciplinas = new Label();
+        this.cardProfessores = new Panel();
+        this.lblProfessoresTitulo = new Label();
+        this.lblTotalProfessores = new Label();
+        this.cardAlunos = new Panel();
+        this.lblAlunosTitulo = new Label();
+        this.lblTotalAlunos = new Label();
+        this.lblVisao = new Label();
+        this.lblTitulo = new Label();
+        //
+        // pnlConteudo
+        //
+        this.pnlConteudo.Name = "pnlConteudo";
+        this.pnlConteudo.Dock = DockStyle.Fill;
+        this.pnlConteudo.Padding = new Padding(16);
+        this.pnlConteudo.BackColor = Color.FromArgb(240, 244, 248);
+        this.pnlConteudo.Controls.Add(this.grpAcesso);
+        this.pnlConteudo.Controls.Add(this.pnlCards);
+        this.pnlConteudo.Controls.Add(this.lblVisao);
+        this.pnlConteudo.Controls.Add(this.lblTitulo);
+        //
+        // grpAcesso
+        //
+        this.grpAcesso.Name = "grpAcesso";
+        this.grpAcesso.Text = "Acesso rápido";
+        this.grpAcesso.Dock = DockStyle.Top;
+        this.grpAcesso.Size = new Size(868, 130);
+        this.grpAcesso.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        this.grpAcesso.ForeColor = Color.FromArgb(31, 78, 121);
+        this.grpAcesso.Controls.Add(this.btnNovoAluno);
+        this.grpAcesso.Controls.Add(this.btnNovoProfessor);
+        this.grpAcesso.Controls.Add(this.btnNovaDisciplina);
+        this.grpAcesso.Controls.Add(this.btnMatriculas);
+        this.grpAcesso.Controls.Add(this.btnRelatorio);
+        //
+        // btnNovoAluno
+        //
+        this.btnNovoAluno.Name = "btnNovoAluno";
+        this.btnNovoAluno.Text = "Novo aluno";
+        this.btnNovoAluno.Location = new Point(16, 35);
+        this.btnNovoAluno.Size = new Size(140, 32);
+        this.btnNovoAluno.BackColor = Color.FromArgb(221, 235, 247);
+        this.btnNovoAluno.FlatStyle = FlatStyle.Flat;
+        this.btnNovoAluno.ForeColor = Color.Black;
+        this.btnNovoAluno.Font = new Font("Segoe UI", 9F);
+        this.btnNovoAluno.UseVisualStyleBackColor = false;
+        this.btnNovoAluno.Click += new System.EventHandler(this.btnNovoAluno_Click);
+        //
+        // btnNovoProfessor
+        //
+        this.btnNovoProfessor.Name = "btnNovoProfessor";
+        this.btnNovoProfessor.Text = "Novo professor";
+        this.btnNovoProfessor.Location = new Point(166, 35);
+        this.btnNovoProfessor.Size = new Size(140, 32);
+        this.btnNovoProfessor.BackColor = Color.FromArgb(221, 235, 247);
+        this.btnNovoProfessor.FlatStyle = FlatStyle.Flat;
+        this.btnNovoProfessor.ForeColor = Color.Black;
+        this.btnNovoProfessor.Font = new Font("Segoe UI", 9F);
+        this.btnNovoProfessor.UseVisualStyleBackColor = false;
+        this.btnNovoProfessor.Click += new System.EventHandler(this.btnNovoProfessor_Click);
+        //
+        // btnNovaDisciplina
+        //
+        this.btnNovaDisciplina.Name = "btnNovaDisciplina";
+        this.btnNovaDisciplina.Text = "Nova disciplina";
+        this.btnNovaDisciplina.Location = new Point(316, 35);
+        this.btnNovaDisciplina.Size = new Size(140, 32);
+        this.btnNovaDisciplina.BackColor = Color.FromArgb(221, 235, 247);
+        this.btnNovaDisciplina.FlatStyle = FlatStyle.Flat;
+        this.btnNovaDisciplina.ForeColor = Color.Black;
+        this.btnNovaDisciplina.Font = new Font("Segoe UI", 9F);
+        this.btnNovaDisciplina.UseVisualStyleBackColor = false;
+        this.btnNovaDisciplina.Click += new System.EventHandler(this.btnNovaDisciplina_Click);
+        //
+        // btnMatriculas
+        //
+        this.btnMatriculas.Name = "btnMatriculas";
+        this.btnMatriculas.Text = "Gerenciar matrículas";
+        this.btnMatriculas.Location = new Point(16, 80);
+        this.btnMatriculas.Size = new Size(190, 32);
+        this.btnMatriculas.BackColor = Color.FromArgb(221, 235, 247);
+        this.btnMatriculas.FlatStyle = FlatStyle.Flat;
+        this.btnMatriculas.ForeColor = Color.Black;
+        this.btnMatriculas.Font = new Font("Segoe UI", 9F);
+        this.btnMatriculas.UseVisualStyleBackColor = false;
+        this.btnMatriculas.Click += new System.EventHandler(this.btnMatriculas_Click);
+        //
+        // btnRelatorio
+        //
+        this.btnRelatorio.Name = "btnRelatorio";
+        this.btnRelatorio.Text = "Emitir relatório";
+        this.btnRelatorio.Location = new Point(216, 80);
+        this.btnRelatorio.Size = new Size(190, 32);
+        this.btnRelatorio.BackColor = Color.FromArgb(221, 235, 247);
+        this.btnRelatorio.FlatStyle = FlatStyle.Flat;
+        this.btnRelatorio.ForeColor = Color.Black;
+        this.btnRelatorio.Font = new Font("Segoe UI", 9F);
+        this.btnRelatorio.UseVisualStyleBackColor = false;
+        this.btnRelatorio.Click += new System.EventHandler(this.btnRelatorio_Click);
+        //
+        // pnlCards
+        //
+        this.pnlCards.Name = "pnlCards";
+        this.pnlCards.Dock = DockStyle.Top;
+        this.pnlCards.Size = new Size(868, 110);
+        this.pnlCards.Controls.Add(this.cardDisciplinas);
+        this.pnlCards.Controls.Add(this.cardProfessores);
+        this.pnlCards.Controls.Add(this.cardAlunos);
+        //
+        // cardDisciplinas
+        //
+        this.cardDisciplinas.Name = "cardDisciplinas";
+        this.cardDisciplinas.Location = new Point(340, 0);
+        this.cardDisciplinas.Size = new Size(160, 95);
+        this.cardDisciplinas.BackColor = Color.FromArgb(221, 235, 247);
+        this.cardDisciplinas.Controls.Add(this.lblDisciplinasTitulo);
+        this.cardDisciplinas.Controls.Add(this.lblTotalDisciplinas);
+        //
+        // lblDisciplinasTitulo
+        //
+        this.lblDisciplinasTitulo.Name = "lblDisciplinasTitulo";
+        this.lblDisciplinasTitulo.Text = "DISCIPLINAS";
+        this.lblDisciplinasTitulo.Location = new Point(10, 8);
+        this.lblDisciplinasTitulo.AutoSize = true;
+        this.lblDisciplinasTitulo.Font = new Font("Segoe UI", 8.5F);
+        this.lblDisciplinasTitulo.ForeColor = Color.DimGray;
+        //
+        // lblTotalDisciplinas
+        //
+        this.lblTotalDisciplinas.Name = "lblTotalDisciplinas";
+        this.lblTotalDisciplinas.Text = "0";
+        this.lblTotalDisciplinas.Location = new Point(8, 35);
+        this.lblTotalDisciplinas.AutoSize = true;
+        this.lblTotalDisciplinas.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+        this.lblTotalDisciplinas.ForeColor = Color.FromArgb(31, 78, 121);
+        //
+        // cardProfessores
+        //
+        this.cardProfessores.Name = "cardProfessores";
+        this.cardProfessores.Location = new Point(170, 0);
+        this.cardProfessores.Size = new Size(160, 95);
+        this.cardProfessores.BackColor = Color.FromArgb(221, 235, 247);
+        this.cardProfessores.Controls.Add(this.lblProfessoresTitulo);
+        this.cardProfessores.Controls.Add(this.lblTotalProfessores);
+        //
+        // lblProfessoresTitulo
+        //
+        this.lblProfessoresTitulo.Name = "lblProfessoresTitulo";
+        this.lblProfessoresTitulo.Text = "PROFESSORES";
+        this.lblProfessoresTitulo.Location = new Point(10, 8);
+        this.lblProfessoresTitulo.AutoSize = true;
+        this.lblProfessoresTitulo.Font = new Font("Segoe UI", 8.5F);
+        this.lblProfessoresTitulo.ForeColor = Color.DimGray;
+        //
+        // lblTotalProfessores
+        //
+        this.lblTotalProfessores.Name = "lblTotalProfessores";
+        this.lblTotalProfessores.Text = "0";
+        this.lblTotalProfessores.Location = new Point(8, 35);
+        this.lblTotalProfessores.AutoSize = true;
+        this.lblTotalProfessores.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+        this.lblTotalProfessores.ForeColor = Color.FromArgb(31, 78, 121);
+        //
+        // cardAlunos
+        //
+        this.cardAlunos.Name = "cardAlunos";
+        this.cardAlunos.Location = new Point(0, 0);
+        this.cardAlunos.Size = new Size(160, 95);
+        this.cardAlunos.BackColor = Color.FromArgb(221, 235, 247);
+        this.cardAlunos.Controls.Add(this.lblAlunosTitulo);
+        this.cardAlunos.Controls.Add(this.lblTotalAlunos);
+        //
+        // lblAlunosTitulo
+        //
+        this.lblAlunosTitulo.Name = "lblAlunosTitulo";
+        this.lblAlunosTitulo.Text = "ALUNOS";
+        this.lblAlunosTitulo.Location = new Point(10, 8);
+        this.lblAlunosTitulo.AutoSize = true;
+        this.lblAlunosTitulo.Font = new Font("Segoe UI", 8.5F);
+        this.lblAlunosTitulo.ForeColor = Color.DimGray;
+        //
+        // lblTotalAlunos
+        //
+        this.lblTotalAlunos.Name = "lblTotalAlunos";
+        this.lblTotalAlunos.Text = "0";
+        this.lblTotalAlunos.Location = new Point(8, 35);
+        this.lblTotalAlunos.AutoSize = true;
+        this.lblTotalAlunos.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+        this.lblTotalAlunos.ForeColor = Color.FromArgb(31, 78, 121);
+        //
+        // lblVisao
+        //
+        this.lblVisao.Name = "lblVisao";
+        this.lblVisao.Text = "Visão geral";
+        this.lblVisao.Dock = DockStyle.Top;
+        this.lblVisao.Size = new Size(868, 30);
+        this.lblVisao.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        this.lblVisao.ForeColor = Color.FromArgb(31, 78, 121);
+        //
+        // lblTitulo
+        //
+        this.lblTitulo.Name = "lblTitulo";
+        this.lblTitulo.Text = "Gerenciamento Escolar";
+        this.lblTitulo.Dock = DockStyle.Top;
+        this.lblTitulo.Size = new Size(868, 40);
+        this.lblTitulo.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        this.lblTitulo.ForeColor = Color.FromArgb(31, 78, 121);
+        //
+        // FormInicio
+        //
+        this.ClientSize = new Size(900, 650);
+        this.Controls.Add(this.pnlConteudo);
+        this.Name = "FormInicio";
+        this.Text = "Gerenciamento Escolar - Início";
+    }
+
+    private Panel pnlConteudo;
+    private GroupBox grpAcesso;
+    private Button btnNovoAluno;
+    private Button btnNovoProfessor;
+    private Button btnNovaDisciplina;
+    private Button btnMatriculas;
+    private Button btnRelatorio;
+    private Panel pnlCards;
+    private Panel cardDisciplinas;
+    private Label lblDisciplinasTitulo;
+    private Label lblTotalDisciplinas;
+    private Panel cardProfessores;
+    private Label lblProfessoresTitulo;
+    private Label lblTotalProfessores;
+    private Panel cardAlunos;
+    private Label lblAlunosTitulo;
+    private Label lblTotalAlunos;
+    private Label lblVisao;
+    private Label lblTitulo;
 }
