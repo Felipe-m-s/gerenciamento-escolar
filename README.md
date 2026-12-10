@@ -164,16 +164,16 @@ _Em breve._
 
 | # | Cenário | Resultado esperado | OK |
 |---|---|---|---|
-| 1 | Incluir, consultar, editar e excluir nos três cadastros | Dados atualizados na grade e no banco | ⬜ |
-| 2 | Adicionar e remover aluno de uma disciplina | Lista e banco atualizados | ⬜ |
-| 3 | Adicionar e remover professor de uma disciplina | Lista e banco atualizados | ⬜ |
-| 4 | Fechar e reabrir o programa | Dados preservados | ⬜ |
-| 5 | Gerar os três relatórios, com e sem filtro | Dados corretos | ⬜ |
-| 6 | Salvar com campo obrigatório vazio | Operação bloqueada com mensagem | ⬜ |
-| 7 | Cadastrar identificador duplicado | Operação bloqueada com mensagem | ⬜ |
-| 8 | Informar carga horária negativa | Operação bloqueada com mensagem | ⬜ |
-| 9 | Repetir um vínculo | Operação bloqueada com mensagem | ⬜ |
-| 10 | Excluir registro com vínculos | Operação bloqueada com mensagem | ⬜ |
+| 1 | Incluir, consultar, editar e excluir nos três cadastros | Dados atualizados na grade e no banco | ✅ |
+| 2 | Adicionar e remover aluno de uma disciplina | Lista e banco atualizados | ✅ |
+| 3 | Adicionar e remover professor de uma disciplina | Lista e banco atualizados | ✅ |
+| 4 | Fechar e reabrir o programa | Dados preservados | ✅ |
+| 5 | Gerar os três relatórios, com e sem filtro | Dados corretos | ✅ |
+| 6 | Salvar com campo obrigatório vazio | Operação bloqueada com mensagem | ✅ |
+| 7 | Cadastrar identificador duplicado | Operação bloqueada com mensagem | ✅ |
+| 8 | Informar carga horária negativa | Operação bloqueada com mensagem | ✅ |
+| 9 | Repetir um vínculo | Operação bloqueada com mensagem | ✅ |
+| 10 | Excluir registro com vínculos | Operação bloqueada com mensagem | ✅ |
 
 ## 👥 Autores
 
