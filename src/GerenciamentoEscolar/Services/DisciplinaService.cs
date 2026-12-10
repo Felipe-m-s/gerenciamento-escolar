@@ -14,9 +14,21 @@ public static class DisciplinaService
         disciplina.Nome = disciplina.Nome.Trim();
 
         var erros = new List<string>();
-        if (disciplina.Codigo == "") erros.Add("- Código é obrigatório.");
-        if (disciplina.Nome == "") erros.Add("- Nome é obrigatório.");
-        if (disciplina.CargaHoraria < 0) erros.Add("- Carga horária não pode ser negativa.");
+
+        if (disciplina.Codigo == "")
+            erros.Add("- Código é obrigatório.");
+        else if (disciplina.Codigo.Length > 20)
+            erros.Add("- Código deve ter no máximo 20 caracteres.");
+
+        if (disciplina.Nome == "")
+            erros.Add("- Nome é obrigatório.");
+        else if (disciplina.Nome.All(char.IsDigit))
+            erros.Add("- Nome da disciplina não pode conter apenas números.");
+        else if (disciplina.Nome.Length > 120)
+            erros.Add("- Nome deve ter no máximo 120 caracteres.");
+
+        if (disciplina.CargaHoraria < 0)
+            erros.Add("- Carga horária não pode ser negativa.");
 
         if (erros.Count > 0)
             return Resultado.Erro("Dados inválidos:\n" + string.Join("\n", erros));

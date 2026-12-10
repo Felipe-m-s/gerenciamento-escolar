@@ -15,9 +15,28 @@ public static class AlunoService
         aluno.Email = aluno.Email.Trim();
 
         var erros = new List<string>();
-        if (aluno.Nome == "") erros.Add("- Nome é obrigatório.");
-        if (aluno.Matricula == "") erros.Add("- Matrícula é obrigatória.");
-        if (aluno.Email == "") erros.Add("- E-mail é obrigatório.");
+
+        if (aluno.Nome == "")
+            erros.Add("- Nome é obrigatório.");
+        else if (!Validacao.NomePessoaValido(aluno.Nome))
+            erros.Add("- Nome inválido: informe apenas letras, sem números ou caracteres especiais.");
+        else if (aluno.Nome.Length > 120)
+            erros.Add("- Nome deve ter no máximo 120 caracteres.");
+
+        if (aluno.Matricula == "")
+            erros.Add("- Matrícula é obrigatória.");
+        else if (aluno.Matricula.Length > 20)
+            erros.Add("- Matrícula deve ter no máximo 20 caracteres.");
+
+        if (!Validacao.DataNascimentoValida(aluno.DataNascimento))
+            erros.Add("- Data de nascimento inválida: não pode ser maior que a data atual nem anterior a 1900.");
+
+        if (aluno.Email == "")
+            erros.Add("- E-mail é obrigatório.");
+        else if (!Validacao.EmailValido(aluno.Email))
+            erros.Add("- Informe um e-mail válido (ex.: nome@dominio.com).");
+        else if (aluno.Email.Length > 120)
+            erros.Add("- E-mail deve ter no máximo 120 caracteres.");
 
         if (erros.Count > 0)
             return Resultado.Erro("Dados inválidos:\n" + string.Join("\n", erros));
