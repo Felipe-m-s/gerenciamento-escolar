@@ -1,3 +1,5 @@
+using GerenciamentoEscolar.Services;
+
 namespace GerenciamentoEscolar;
 
 public partial class FormInicio : FormBase
@@ -5,6 +7,28 @@ public partial class FormInicio : FormBase
     public FormInicio()
     {
         InitializeComponent();
+    }
+
+    protected override void OnVisibleChanged(EventArgs e)
+    {
+        base.OnVisibleChanged(e);
+        if (Visible)
+            AtualizarContadores();
+    }
+
+    void AtualizarContadores()
+    {
+        try
+        {
+            var (alunos, professores, disciplinas) = RelatorioService.ObterTotais();
+            lblTotalAlunos.Text = alunos.ToString();
+            lblTotalProfessores.Text = professores.ToString();
+            lblTotalDisciplinas.Text = disciplinas.ToString();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Erro ao carregar visão geral: " + ex.Message);
+        }
     }
 
     void btnNovoAluno_Click(object? sender, EventArgs e) => Ir(typeof(FormAlunos));
