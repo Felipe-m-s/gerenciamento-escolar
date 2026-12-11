@@ -233,8 +233,6 @@ As chaves estrangeiras usam `ON DELETE RESTRICT`, então o próprio banco impede
 
 ## 🔭 Melhorias futuras
 
-- Armazenar senhas de conexão fora do arquivo de texto (variáveis de ambiente ou *user secrets*)
-- Exportação dos relatórios em PDF
 - Busca e paginação nas listagens
 - Controle de notas e frequência
 - Testes automatizados para os services
