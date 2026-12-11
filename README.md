@@ -4,9 +4,9 @@
 ![.NET](https://img.shields.io/badge/.NET_8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![Windows Forms](https://img.shields.io/badge/Windows_Forms-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-concluído-brightgreen?style=for-the-badge)
 
-Aplicação desktop para centralizar os cadastros de uma escola, controlar matrículas de alunos e vínculos de professores com disciplinas e emitir relatórios gerenciais.
+Aplicação desktop para centralizar os cadastros de uma escola, controlar matrículas de alunos e vínculos de professores com disciplinas e emitir relatórios gerenciais, com exportação em CSV e TXT.
 
 Projeto final da disciplina **Linguagem de Programação II**, do **IFMG – Campus São João Evangelista**.
 
@@ -15,31 +15,35 @@ Projeto final da disciplina **Linguagem de Programação II**, do **IFMG – Cam
 - [Funcionalidades](#-funcionalidades)
 - [Regras de negócio](#-regras-de-negócio)
 - [Tecnologias](#-tecnologias)
+- [Arquitetura](#-arquitetura)
 - [Estrutura do projeto](#-estrutura-do-projeto)
 - [Modelo de dados](#-modelo-de-dados)
 - [Como executar](#-como-executar)
+- [Capturas de tela](#-capturas-de-tela)
 - [Roteiro de testes](#-roteiro-de-testes)
+- [Solução de problemas](#-solução-de-problemas)
+- [Melhorias futuras](#-melhorias-futuras)
 - [Autores](#-autores)
 
 ## ✨ Funcionalidades
 
-> Marque cada item conforme for implementado.
-
-- [ ] Tela inicial com menu de navegação
-- [ ] Cadastro de alunos (incluir, consultar, editar e excluir)
-- [ ] Cadastro de professores (incluir, consultar, editar e excluir)
-- [ ] Cadastro de disciplinas (incluir, consultar, editar e excluir)
-- [ ] Matrículas e vínculos por disciplina, com as duas listas na mesma tela
-- [ ] Relatório de alunos por disciplina
-- [ ] Relatório de professores por disciplina
-- [ ] Resumo das disciplinas (código e carga horária)
-- [ ] Impressão ou exportação dos relatórios
+- [x] Tela inicial com visão geral (totais de alunos, professores e disciplinas) e acesso rápido
+- [x] Cadastro de alunos (incluir, consultar, editar e excluir)
+- [x] Cadastro de professores (incluir, consultar, editar e excluir)
+- [x] Cadastro de disciplinas (incluir, consultar, editar e excluir)
+- [x] Matrículas e vínculos por disciplina, com as duas listas na mesma tela
+- [x] Relatório de alunos por disciplina
+- [x] Relatório de professores por disciplina
+- [x] Resumo das disciplinas (código e carga horária)
+- [x] Filtro por disciplina nos relatórios
+- [x] Exportação dos relatórios em CSV e TXT
 
 ## 📏 Regras de negócio
 
 - Campos obrigatórios não podem ficar vazios.
 - Matrícula, identificação funcional e código da disciplina são únicos.
 - A carga horária não pode ser negativa.
+- Nomes, e-mails e datas de nascimento são validados antes de gravar.
 - Um aluno pode cursar várias disciplinas, e um professor pode lecionar várias.
 - A mesma pessoa não pode ser vinculada duas vezes à mesma disciplina.
 - Registros com vínculos só podem ser excluídos depois que os vínculos forem removidos.
@@ -53,29 +57,45 @@ Projeto final da disciplina **Linguagem de Programação II**, do **IFMG – Cam
 | Plataforma | .NET 8 |
 | Interface | Windows Forms |
 | Banco de dados | MySQL |
-| Acesso a dados | MySqlConnector (ADO.NET) |
+| Acesso a dados | MySqlConnector (ADO.NET, consultas parametrizadas) |
+
+## 🧱 Arquitetura
+
+O sistema é dividido em camadas, e cada uma só conversa com a seguinte:
+
+```text
+Forms  →  Services  →  Data  →  MySQL
+(telas)   (regras)    (SQL)
+```
+
+- **Forms:** telas Windows Forms. Não executam SQL e não aplicam regras de negócio.
+- **Services:** validam os dados e devolvem um `Resultado` (sucesso ou erro, com a mensagem a exibir).
+- **Data:** repositórios que executam o SQL com parâmetros, o que evita SQL Injection.
+- **Models:** classes que representam as tabelas.
+- **Reports:** geração dos arquivos de relatório.
 
 ## 📁 Estrutura do projeto
 
 ```text
 gerenciamento-escolar/
 ├── database/
-│   └── schema.sql                 # Criação do banco e das tabelas
+│   └── schema.sql                  # Criação do banco e das tabelas
 ├── docs/
-│   └── screenshots/               # Capturas de tela
+│   └── screenshots/                # Capturas de tela
 ├── src/
 │   └── GerenciamentoEscolar/
-│       ├── Models/                # Aluno, Professor, Disciplina
-│       ├── Data/                  # Conexão e repositórios (SQL)
-│       ├── Services/              # Validações e regras de negócio
-│       ├── Forms/                 # Telas do sistema
-│       ├── Reports/               # Geração, impressão e exportação
-│       └── appsettings.example.json
+│       ├── Data/                   # Conexão e repositórios (SQL)
+│       ├── Forms/                  # Telas do sistema
+│       ├── Models/                 # Aluno, Professor, Disciplina, RelatorioDados
+│       ├── Reports/                # Geração e exportação (CSV e TXT)
+│       ├── Services/               # Validações e regras de negócio
+│       ├── appsettings.example.json
+│       ├── GerenciamentoEscolar.csproj
+│       └── Program.cs
 ├── .gitignore
+├── gerenciamento-escolar.sln
 └── README.md
 ```
-
-O fluxo entre as camadas é `Forms → Services → Data → MySQL`. As telas não executam SQL diretamente.
 
 ## 🗄 Modelo de dados
 
@@ -116,25 +136,27 @@ erDiagram
     }
 ```
 
+As chaves estrangeiras usam `ON DELETE RESTRICT`, então o próprio banco impede excluir quem ainda tem vínculos.
+
 ## 🚀 Como executar
 
 ### Pré-requisitos
 
-- Windows 10 ou 11
-- [SDK do .NET 8](https://dotnet.microsoft.com/download)
-- Visual Studio com a carga de trabalho **Desenvolvimento para desktop com .NET**
-- [MySQL Server](https://dev.mysql.com/downloads/mysql/) e MySQL Workbench
+- Windows 10 ou 11 (Windows Forms só roda no Windows)
+- [SDK do .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [MySQL Server](https://dev.mysql.com/downloads/mysql/) 8.0 ou superior e MySQL Workbench
+- Visual Studio 2022 com a carga de trabalho **Desenvolvimento para desktop com .NET** (opcional, para abrir pelo `.sln`)
 
 ### Passo a passo
 
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/SEU-USUARIO/gerenciamento-escolar.git
+   git clone https://github.com/Felipe-m-s/gerenciamento-escolar.git
    cd gerenciamento-escolar
    ```
 
-2. No MySQL Workbench, execute o script `database/schema.sql`.
+2. No MySQL Workbench, abra e execute o script `database/schema.sql`. Ele cria o banco `gerenciamento_escolar` e as tabelas.
 
 3. Crie o arquivo de configuração a partir do exemplo:
 
@@ -142,7 +164,17 @@ erDiagram
    copy src\GerenciamentoEscolar\appsettings.example.json src\GerenciamentoEscolar\appsettings.json
    ```
 
-4. Em `appsettings.json`, informe seu usuário e sua senha do MySQL. Esse arquivo não é versionado.
+4. Abra o `appsettings.json` e informe seu usuário e sua senha do MySQL:
+
+   ```json
+   {
+     "ConnectionStrings": {
+       "Default": "Server=localhost;Port=3306;Database=gerenciamento_escolar;User ID=SEU_USUARIO;Password=SUA_SENHA;"
+     }
+   }
+   ```
+
+   Esse arquivo está no `.gitignore` e nunca vai para o repositório.
 
 5. Execute:
 
@@ -150,15 +182,29 @@ erDiagram
    dotnet run --project src/GerenciamentoEscolar
    ```
 
+   Ou abra `gerenciamento-escolar.sln` no Visual Studio e pressione **F5**.
+
 ## 🖼 Capturas de tela
 
-_Em breve._
+### Tela inicial
 
-<!--
-![Tela inicial](docs/screenshots/inicio.png)
-![Matrículas e vínculos](docs/screenshots/matriculas.png)
-![Relatórios](docs/screenshots/relatorios.png)
--->
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="85%" alt="Tela inicial com totais e acesso rápido">
+</p>
+
+### Cadastros e matrículas
+
+<p align="center">
+  <img src="docs/screenshots/alunos.png" width="48%" alt="Cadastro de alunos">
+  <img src="docs/screenshots/matriculas.png" width="48%" alt="Matrículas e vínculos por disciplina">
+</p>
+
+### Relatórios e exportação
+
+<p align="center">
+  <img src="docs/screenshots/relatorios.png" width="48%" alt="Relatório de alunos por disciplina">
+  <img src="docs/screenshots/exportacao.png" width="48%" alt="Exportação do relatório em CSV ou TXT">
+</p>
 
 ## ✅ Roteiro de testes
 
@@ -175,6 +221,24 @@ _Em breve._
 | 9 | Repetir um vínculo | Operação bloqueada com mensagem | ✅ |
 | 10 | Excluir registro com vínculos | Operação bloqueada com mensagem | ✅ |
 
+## 🩺 Solução de problemas
+
+| Problema | Causa provável | Solução |
+|---|---|---|
+| `FileNotFoundException` para `appsettings.json` ao abrir | O arquivo não foi criado | Faça o passo 3 do [Como executar](#-como-executar) |
+| `Access denied for user` | Usuário ou senha incorretos | Confira o `appsettings.json` |
+| `Unable to connect to any of the specified MySQL hosts` | MySQL parado ou porta diferente | Inicie o serviço do MySQL e confira `Server` e `Port` |
+| `Unknown database 'gerenciamento_escolar'` | O `schema.sql` não foi executado | Execute o script no MySQL Workbench |
+| O projeto não compila no Linux ou macOS | Windows Forms é exclusivo do Windows | Use Windows 10 ou 11 |
+
+## 🔭 Melhorias futuras
+
+- Armazenar senhas de conexão fora do arquivo de texto (variáveis de ambiente ou *user secrets*)
+- Exportação dos relatórios em PDF
+- Busca e paginação nas listagens
+- Controle de notas e frequência
+- Testes automatizados para os services
+
 ## 👥 Autores
 
 <div align="center">
@@ -189,4 +253,4 @@ _Em breve._
 
 ---
 
-Projeto desenvolvido para fins acadêmicos.
+Projeto desenvolvido para fins acadêmicos no IFMG – Campus São João Evangelista.
